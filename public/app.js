@@ -143,6 +143,31 @@
 
   let openIntegrationsFromHash = () => {};
 
+  // "More by Xander" dropdown, the same as on poldertower.com and besttimetorun.com
+  function setupNetworkMenu() {
+    const btn = document.getElementById('openNetwork');
+    const menu = document.getElementById('networkMenu');
+    if (!btn || !menu) return;
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !menu.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    // Clicks on the links are counted by Plausible's automatic outbound link tracking
+  }
+
   function setupIntegrationsModal() {
     const modal = document.getElementById('integrationsModal');
     const updateCalendarCard = setupCalendarCard();
@@ -717,6 +742,8 @@
     });
 
     openIntegrationsFromHash = setupIntegrationsModal();
+
+    setupNetworkMenu();
 
     // About modal
     const aboutBtn = document.getElementById('aboutBtn');
